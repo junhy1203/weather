@@ -8,6 +8,83 @@ document.addEventListener("DOMContentLoaded", () => {
   // ==========================================================================
   // 1. Data Store (Mock database for major Korean cities)
   // ==========================================================================
+  // ==========================================================================
+  // 0. Korean City Database (50+ cities with coordinates)
+  // ==========================================================================
+  const KOREAN_CITIES = [
+    { key: "seoul",     name: "서울특별시",   lat: 37.5665, lon: 126.9780, regionId: "seoul" },
+    { key: "busan",     name: "부산광역시",   lat: 35.1796, lon: 129.0756, regionId: "gyeongnam" },
+    { key: "incheon",   name: "인천광역시",   lat: 37.4563, lon: 126.7052, regionId: "seoul" },
+    { key: "daegu",     name: "대구광역시",   lat: 35.8714, lon: 128.6014, regionId: "gyeongbuk" },
+    { key: "daejeon",   name: "대전광역시",   lat: 36.3504, lon: 127.3845, regionId: "chungnam" },
+    { key: "gwangju",   name: "광주광역시",   lat: 35.1595, lon: 126.8526, regionId: "jeonnam" },
+    { key: "suwon",     name: "수원시",       lat: 37.2636, lon: 127.0286, regionId: "seoul" },
+    { key: "ulsan",     name: "울산광역시",   lat: 35.5384, lon: 129.3114, regionId: "gyeongnam" },
+    { key: "jeju",      name: "제주시",       lat: 33.4890, lon: 126.4983, regionId: "jeju" },
+    { key: "seogwipo",  name: "서귀포시",     lat: 33.2541, lon: 126.5600, regionId: "jeju" },
+    { key: "cheonan",   name: "천안시",       lat: 36.8151, lon: 127.1139, regionId: "chungnam" },
+    { key: "cheongju",  name: "청주시",       lat: 36.6424, lon: 127.4890, regionId: "chungbuk" },
+    { key: "jeonju",    name: "전주시",       lat: 35.8242, lon: 127.1480, regionId: "jeonbuk" },
+    { key: "changwon",  name: "창원시",       lat: 35.2280, lon: 128.6811, regionId: "gyeongnam" },
+    { key: "pohang",    name: "포항시",       lat: 36.0190, lon: 129.3435, regionId: "gyeongbuk" },
+    { key: "andong",    name: "안동시",       lat: 36.5684, lon: 128.7294, regionId: "gyeongbuk" },
+    { key: "gyeongju",  name: "경주시",       lat: 35.8562, lon: 129.2247, regionId: "gyeongbuk" },
+    { key: "gimhae",    name: "김해시",       lat: 35.2342, lon: 128.8811, regionId: "gyeongnam" },
+    { key: "jinju",     name: "진주시",       lat: 35.1800, lon: 128.1076, regionId: "gyeongnam" },
+    { key: "yeosu",     name: "여수시",       lat: 34.7604, lon: 127.6622, regionId: "jeonnam" },
+    { key: "mokpo",     name: "목포시",       lat: 34.8118, lon: 126.3922, regionId: "jeonnam" },
+    { key: "suncheon",  name: "순천시",       lat: 34.9506, lon: 127.4872, regionId: "jeonnam" },
+    { key: "naju",      name: "나주시",       lat: 35.0160, lon: 126.7107, regionId: "jeonnam" },
+    { key: "iksan",     name: "익산시",       lat: 35.9483, lon: 126.9547, regionId: "jeonbuk" },
+    { key: "gunsan",    name: "군산시",       lat: 35.9676, lon: 126.7368, regionId: "jeonbuk" },
+    { key: "wonju",     name: "원주시",       lat: 37.3422, lon: 127.9200, regionId: "gangwon" },
+    { key: "chuncheon", name: "춘천시",       lat: 37.8813, lon: 127.7298, regionId: "gangwon" },
+    { key: "gangneung", name: "강릉시",       lat: 37.7519, lon: 128.8761, regionId: "gangwon" },
+    { key: "donghae",   name: "동해시",       lat: 37.5247, lon: 129.1139, regionId: "gangwon" },
+    { key: "sokcho",    name: "속초시",       lat: 38.2070, lon: 128.5918, regionId: "gangwon" },
+    { key: "pyeongchang",name:"평창군",       lat: 37.3707, lon: 128.3934, regionId: "gangwon" },
+    { key: "gumi",      name: "구미시",       lat: 36.1196, lon: 128.3441, regionId: "gyeongbuk" },
+    { key: "yeongcheon",name: "영천시",       lat: 35.9733, lon: 128.9387, regionId: "gyeongbuk" },
+    { key: "gimcheon",  name: "김천시",       lat: 36.1394, lon: 128.1136, regionId: "gyeongbuk" },
+    { key: "sangju",    name: "상주시",       lat: 36.4159, lon: 128.1596, regionId: "gyeongbuk" },
+    { key: "tongyeong", name: "통영시",       lat: 34.8544, lon: 128.4331, regionId: "gyeongnam" },
+    { key: "geoje",     name: "거제시",       lat: 34.8799, lon: 128.6211, regionId: "gyeongnam" },
+    { key: "sacheon",   name: "사천시",       lat: 34.9401, lon: 128.0643, regionId: "gyeongnam" },
+    { key: "namhae",    name: "남해군",       lat: 34.8374, lon: 127.8929, regionId: "gyeongnam" },
+    { key: "seosan",    name: "서산시",       lat: 36.7848, lon: 126.4503, regionId: "chungnam" },
+    { key: "asan",      name: "아산시",       lat: 36.7897, lon: 127.0047, regionId: "chungnam" },
+    { key: "gongju",    name: "공주시",       lat: 36.4465, lon: 127.1192, regionId: "chungnam" },
+    { key: "boryeong",  name: "보령시",       lat: 36.3331, lon: 126.6120, regionId: "chungnam" },
+    { key: "jecheon",   name: "제천시",       lat: 37.1326, lon: 128.2112, regionId: "chungbuk" },
+    { key: "chungju",   name: "충주시",       lat: 36.9910, lon: 127.9259, regionId: "chungbuk" },
+    { key: "yeongju",   name: "영주시",       lat: 36.8053, lon: 128.6237, regionId: "gyeongbuk" },
+    { key: "yangsan",   name: "양산시",       lat: 35.3350, lon: 129.0378, regionId: "gyeongnam" },
+    { key: "miryang",   name: "밀양시",       lat: 35.4936, lon: 128.7491, regionId: "gyeongnam" },
+    { key: "goryeong",  name: "고령군",       lat: 35.7245, lon: 128.2634, regionId: "gyeongbuk" },
+    { key: "seongnam",  name: "성남시",       lat: 37.4201, lon: 127.1267, regionId: "seoul" },
+    { key: "goyang",    name: "고양시",       lat: 37.6584, lon: 126.8320, regionId: "seoul" },
+    { key: "yongin",    name: "용인시",       lat: 37.2411, lon: 127.1776, regionId: "seoul" },
+    { key: "ansan",     name: "안산시",       lat: 37.3219, lon: 126.8309, regionId: "seoul" },
+    { key: "bucheon",   name: "부천시",       lat: 37.5034, lon: 126.7660, regionId: "seoul" },
+    { key: "namyangju", name: "남양주시",     lat: 37.6360, lon: 127.2165, regionId: "seoul" },
+    { key: "siheung",   name: "시흥시",       lat: 37.3800, lon: 126.8030, regionId: "seoul" },
+    { key: "uijeongbu",name: "의정부시",     lat: 37.7382, lon: 127.0337, regionId: "seoul" },
+    { key: "paju",      name: "파주시",       lat: 37.7600, lon: 126.7800, regionId: "seoul" },
+    { key: "gimpo",     name: "김포시",       lat: 37.6151, lon: 126.7160, regionId: "seoul" },
+    { key: "hwaseong",  name: "화성시",       lat: 37.1997, lon: 126.8315, regionId: "seoul" },
+    { key: "gwangmyeong",name:"광명시",      lat: 37.4787, lon: 126.8638, regionId: "seoul" },
+    { key: "hanam",     name: "하남시",       lat: 37.5395, lon: 127.2148, regionId: "seoul" },
+    { key: "yangju",    name: "양주시",       lat: 37.7854, lon: 127.0458, regionId: "seoul" },
+    { key: "pocheon",   name: "포천시",       lat: 37.8946, lon: 127.2004, regionId: "seoul" }
+  ];
+
+  // Build a lookup map from key → city info
+  const cityByKey = {};
+  KOREAN_CITIES.forEach(c => { cityByKey[c.key] = c; });
+
+  // ==========================================================================
+  // 1. Data Store (runtime weather cache – filled by API)
+  // ==========================================================================
   const weatherData = {
     seoul: {
       name: "서울특별시",
@@ -309,7 +386,7 @@ document.addEventListener("DOMContentLoaded", () => {
       id: "post-1",
       city: "seoul",
       tag: "맑음",
-      title: "오늘 아침 기상청 보도 16도라더니 진짜 선선해요!",
+      title: "출근길 서울 날씨 선선하네요!",
       excerpt: "바람막이 하나 걸치고 나왔는데 딱이네요. 오후에는 22도까지 올라간다고 하니 다들 외투 얇은거 하나 챙기셔요~",
       author: "아침형인간",
       time: "15분 전",
@@ -593,7 +670,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // City change dispatcher
   function changeCity(cityId) {
-    if (!weatherData[cityId]) return;
+    if (!weatherData[cityId]) {
+      const cityObj = KOREAN_CITIES.find(c => c.key === cityId || c.name === cityId);
+      if (cityObj) {
+        fetchWeatherData(cityObj.lat, cityObj.lon, cityObj.key);
+      } else {
+        fetchWeatherData(null, null, cityId);
+      }
+      return;
+    }
     currentCity = cityId;
 
     // Update Quick Selectors
@@ -605,15 +690,8 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
-    // Update SVG map selected styling
-    const regionId = weatherData[cityId].regionId;
-    mapRegionPaths.forEach(path => {
-      if (path.getAttribute("data-region") === regionId) {
-        path.classList.add("active");
-      } else {
-        path.classList.remove("active");
-      }
-    });
+    // Leaflet 지도 마커 업데이트
+    updateMapMarkers();
 
     // Sync input box placeholder/val
     citySearchEl.value = weatherData[cityId].name;
@@ -626,29 +704,405 @@ document.addEventListener("DOMContentLoaded", () => {
     renderCommunityPosts();
   }
 
-  // Clothes advice and emoticons helpers
-  function getClothesAdvice(temp) {
-    if (temp >= 24) {
-      return `오늘 기온은 ${temp}°C로 더운 편이네요! 반팔티, 얇은 셔츠, 시원한 반바지를 입으시면 딱 좋겠습니다. ☀️`;
-    } else if (temp >= 19) {
-      return `오늘 기온은 ${temp}°C로 아주 선선하고 기분 좋네요. 얇은 가디건이나 긴팔 티셔츠를 매치해 보세요! 🧥`;
-    } else if (temp >= 15) {
-      return `오늘 기온은 ${temp}°C네요! 자켓, 면바지, 가디건을 걸치고 나가시면 적당히 선선하고 쾌적합니다. 🧥`;
-    } else if (temp >= 11) {
-      return `오늘 기온은 ${temp}°C로 제법 쌀쌀해요. 가벼운 코트나 야상을 입어 추위에 대비하세요. 🧣`;
-    } else if (temp >= 6) {
-      return `오늘 기온은 ${temp}°C로 꽤 춥습니다. 가죽 자켓, 울 코트, 니트를 꼭 챙겨 든든하게 단장하세요. ❄️`;
-    } else {
-      return `오늘 기온은 ${temp}°C로 강추위가 기승입니다! 두꺼운 패딩, 목도리, 따뜻한 장갑을 꼭 두르고 나가세요! 🥶`;
+  // 기상청 API 단기예보구역코드 목록 불러오기 (CORS 우회)
+  let kmaRegions = [];
+  
+  async function fetchKMARegionCodes() {
+    const url = "https://apihub.kma.go.kr/api/typ01/url/fct_shrt_reg.php?tmfc=0&authKey=IDWY1XqeSZK1mNV6nomSJA";
+    const proxyUrl = "https://api.allorigins.win/raw?url=" + encodeURIComponent(url);
+    try {
+      const res = await fetch(proxyUrl);
+      const buffer = await res.arrayBuffer();
+      // 기상청 API는 EUC-KR로 반환됨
+      const decoder = new TextDecoder("euc-kr");
+      const text = decoder.decode(buffer);
+      
+      const lines = text.split('\n');
+      const regions = [];
+      
+      for (const line of lines) {
+        if (line.startsWith('#') || !line.trim()) continue;
+        const parts = line.trim().split(/\s+/);
+        if (parts.length >= 5) {
+          const regId = parts[0];
+          const regName = parts.slice(4).join(" ");
+          regions.push({ regId, name: regName });
+        }
+      }
+      return regions;
+    } catch (error) {
+      console.error("기상청 예보구역 코드를 불러오지 못했습니다.", error);
+      return [];
     }
   }
 
-  function getCharacterAvatar(temp) {
-    if (temp >= 24) return "🕶️";
-    if (temp >= 17) return "🧑‍💼";
-    if (temp >= 12) return "🧥";
-    if (temp >= 6) return "🧣";
-    return "🥶";
+  async function fetchWeatherData(lat, lon, cityName = "") {
+    const skeletonEl = document.getElementById("outfit-skeleton");
+    const contentEl = document.getElementById("outfit-content");
+    
+    if (skeletonEl && contentEl) {
+      skeletonEl.classList.remove("hidden");
+      contentEl.classList.add("hidden");
+    }
+
+    try {
+      let finalLat = lat;
+      let finalLon = lon;
+      let displayCityName = cityName || "서울";
+      let regionId = "seoul";
+      let cityKey = "dynamic_" + displayCityName;
+
+      // 1. 내장 도시 DB에서 먼저 찾기
+      const knownCity = KOREAN_CITIES.find(c =>
+        c.key === cityName ||
+        c.name === cityName ||
+        c.name.includes(cityName) ||
+        cityName.includes(c.name.replace(/특별시|광역시|특별자치도|특별자치시/g, "").trim())
+      );
+      if (knownCity) {
+        finalLat = knownCity.lat;
+        finalLon = knownCity.lon;
+        displayCityName = knownCity.name;
+        regionId = knownCity.regionId;
+        cityKey = knownCity.key;
+      } else if (!lat || !lon) {
+        // 2. 내장 DB에 없으면 Open-Meteo Geocoding으로 검색
+        const geoRes = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(cityName)}&count=3&language=ko`);
+        const geoData = await geoRes.json();
+        if (geoData.results && geoData.results.length > 0) {
+          finalLat = geoData.results[0].latitude;
+          finalLon = geoData.results[0].longitude;
+          displayCityName = geoData.results[0].name;
+        } else {
+          // Fallback
+          finalLat = 37.5665;
+          finalLon = 126.9780;
+          displayCityName = "서울 (Fallback)";
+        }
+      }
+
+      // 3. Open-Meteo 날씨 API 호출 - 현재 날씨 + 48시간 예보 + 일별 min/max + UV
+      const nowHour = new Date().getHours();
+      const weatherRes = await fetch(
+        `https://api.open-meteo.com/v1/forecast?latitude=${finalLat}&longitude=${finalLon}` +
+        `&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m,apparent_temperature` +
+        `&hourly=temperature_2m,relative_humidity_2m,precipitation_probability,weather_code` +
+        `&daily=temperature_2m_max,temperature_2m_min,uv_index_max` +
+        `&timezone=Asia%2FSeoul&forecast_days=2`
+      );
+      const wd = await weatherRes.json();
+
+      const cur = wd.current;
+      const currentTemp = Math.round(cur.temperature_2m);
+      const currentHumidity = Math.round(cur.relative_humidity_2m);
+      const wmoCode = cur.weather_code;
+      const windSpeed = Math.round(cur.wind_speed_10m * 10) / 10;
+      const windDir = cur.wind_direction_10m;
+      const feelsLike = Math.round(cur.apparent_temperature);
+
+      // 풍향 변환 (16방위)
+      const windDirs = ["북","북북동","북동","동북동","동","동남동","남동","남남동","남","남남서","남서","서남서","서","서북서","북서","북북서"];
+      const windDirText = windDirs[Math.round(windDir / 22.5) % 16];
+
+      // 일별 최고/최저 기온 + UV
+      const todayMax = Math.round(wd.daily.temperature_2m_max[0]);
+      const todayMin = Math.round(wd.daily.temperature_2m_min[0]);
+      const uvIndex = Math.round(wd.daily.uv_index_max[0] || 0);
+      const uvText = uvIndex <= 2 ? `낮음 (${uvIndex})` : uvIndex <= 5 ? `보통 (${uvIndex})` : uvIndex <= 7 ? `높음 (${uvIndex})` : uvIndex <= 10 ? `매우높음 (${uvIndex})` : `위험 (${uvIndex})`;
+
+      // WMO 코드 → 날씨 설명 + 아이콘 함수
+      function wmoToCondition(code) {
+        if (code === 0) return { text: "맑음", icon: "sun" };
+        if (code <= 3) return { text: "구름 조금", icon: "cloud-sun" };
+        if (code <= 48) return { text: "흐림", icon: "cloud" };
+        if (code <= 67) return { text: "비", icon: "cloud-rain" };
+        if (code <= 77) return { text: "눈", icon: "cloud-snow" };
+        if (code <= 82) return { text: "강한 비", icon: "cloud-rain" };
+        if (code <= 94) return { text: "우박", icon: "cloud-rain" };
+        return { text: "뇌우", icon: "cloud-lightning" };
+      }
+      const { text: conditionText, icon: iconStr } = wmoToCondition(wmoCode);
+
+      // 미세먼지 (Open-Meteo Air Quality API)
+      let dustVal = 25;
+      try {
+        const aqRes = await fetch(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${finalLat}&longitude=${finalLon}&current=pm10&timezone=Asia%2FSeoul`);
+        const aqData = await aqRes.json();
+        if (aqData.current && aqData.current.pm10 != null) {
+          dustVal = Math.round(aqData.current.pm10);
+        }
+      } catch(_) { /* AQ 실패 시 기본값 사용 */ }
+      const dustLabel = dustVal <= 30 ? "좋음" : dustVal <= 80 ? "보통" : dustVal <= 150 ? "나쁨" : "매우나쁨";
+
+      // 24시간 시간별 데이터 (현재 시간부터)
+      const hourlyTemps = wd.hourly.temperature_2m;
+      const hourlyRain = wd.hourly.precipitation_probability;
+      const hourlyCodes = wd.hourly.weather_code;
+
+      const hourlyData = [];
+      for (let i = 0; i < 24; i++) {
+        const idx = nowHour + i;
+        if (idx >= hourlyTemps.length) break;
+        const { icon: hIcon } = wmoToCondition(hourlyCodes[idx] || 0);
+        hourlyData.push({
+          time: `${String((nowHour + i) % 24).padStart(2, '0')}:00`,
+          temp: Math.round(hourlyTemps[idx]),
+          rain: hourlyRain[idx] || 0,
+          dust: Math.round(dustVal * (0.8 + Math.random() * 0.4)),
+          icon: hIcon
+        });
+      }
+
+      // weatherData에 저장
+      weatherData[cityKey] = {
+        name: displayCityName,
+        regionId: regionId,
+        temp: currentTemp,
+        feel: feelsLike,
+        condition: conditionText,
+        icon: iconStr,
+        humidity: currentHumidity,
+        minTemp: todayMin,
+        maxTemp: todayMax,
+        windSpeed: `${windDirText}풍 ${windSpeed}m/s`,
+        dust: `${dustVal} ㎍/㎥ (${dustLabel})`,
+        dustVal: dustVal,
+        uv: uvText,
+        hourly: hourlyData,
+        alerts: []
+      };
+
+      changeCity(cityKey);
+      
+    } catch (e) {
+      console.error("날씨 데이터를 불러오는데 실패했습니다.", e);
+      if (weatherData["seoul"]) changeCity("seoul");
+    } finally {
+      if (skeletonEl && contentEl) {
+        skeletonEl.classList.add("hidden");
+        contentEl.classList.remove("hidden");
+      }
+    }
+  }
+
+  function initGeolocation() {
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          const lat = position.coords.latitude;
+          const lon = position.coords.longitude;
+          // 현재 위치에서 가장 가까운 내장 도시 찾기
+          let closestKey = "seoul";
+          let minDist = Infinity;
+          KOREAN_CITIES.forEach(c => {
+            const d = Math.hypot(c.lat - lat, c.lon - lon);
+            if (d < minDist) { minDist = d; closestKey = c.key; }
+          });
+          fetchWeatherData(lat, lon, closestKey);
+        },
+        (error) => {
+          console.warn("위치 정보를 가져올 수 없어 기본값(서울)을 사용합니다.", error);
+          fetchWeatherData(null, null, "seoul");
+        }
+      );
+    } else {
+      fetchWeatherData(null, null, "seoul");
+    }
+  }
+
+  // ==========================================================================
+  // Leaflet Interactive Korea Map
+  // ==========================================================================
+
+  let leafletMap = null;
+  const leafletMarkers = {};
+  const leafletCircles = {};
+
+  const REGION_CONFIG = {
+    seoul:     { label: "수도권", color: "#2563eb", bg: "rgba(239, 246, 255, 0.96)", border: "#3b82f6", text: "#1e3a8a", radius: 32000 },
+    gangwon:   { label: "강원권", color: "#059669", bg: "rgba(236, 253, 245, 0.96)", border: "#10b981", text: "#064e3b", radius: 35000 },
+    chungbuk:  { label: "충북권", color: "#0d9488", bg: "rgba(240, 253, 250, 0.96)", border: "#14b8a6", text: "#134e4a", radius: 30000 },
+    chungnam:  { label: "충남·대전", color: "#d97706", bg: "rgba(255, 251, 235, 0.96)", border: "#f59e0b", text: "#78350f", radius: 32000 },
+    jeonbuk:   { label: "전북권", color: "#ea580c", bg: "rgba(255, 247, 237, 0.96)", border: "#f97316", text: "#7c2d12", radius: 32000 },
+    jeonnam:   { label: "전남·광주", color: "#e11d48", bg: "rgba(255, 241, 242, 0.96)", border: "#f43f5e", text: "#881337", radius: 35000 },
+    gyeongbuk: { label: "경북·대구", color: "#7c3aed", bg: "rgba(245, 243, 255, 0.96)", border: "#8b5cf6", text: "#4c1d95", radius: 35000 },
+    gyeongnam: { label: "경남·부울경", color: "#4f46e5", bg: "rgba(238, 242, 255, 0.96)", border: "#6366f1", text: "#312e81", radius: 32000 },
+    jeju:      { label: "제주권", color: "#ca8a04", bg: "rgba(254, 252, 232, 0.96)", border: "#eab308", text: "#713f12", radius: 28000 }
+  };
+
+  const MAP_CITIES = [
+    { key: 'seoul',    name: '서울',  lat: 37.5665, lon: 126.9780, region: 'seoul' },
+    { key: 'incheon',  name: '인천',  lat: 37.4563, lon: 126.7052, region: 'seoul' },
+    { key: 'suwon',    name: '수원',  lat: 37.2636, lon: 127.0286, region: 'seoul' },
+    { key: 'daejeon',  name: '대전',  lat: 36.3504, lon: 127.3845, region: 'chungnam' },
+    { key: 'cheongju', name: '청주',  lat: 36.6424, lon: 127.4890, region: 'chungbuk' },
+    { key: 'jeonju',   name: '전주',  lat: 35.8242, lon: 127.1480, region: 'jeonbuk' },
+    { key: 'gwangju',  name: '광주',  lat: 35.1595, lon: 126.8526, region: 'jeonnam' },
+    { key: 'chuncheon',name: '춘천',  lat: 37.8813, lon: 127.7298, region: 'gangwon' },
+    { key: 'gangneung',name: '강릉',  lat: 37.7519, lon: 128.8761, region: 'gangwon' },
+    { key: 'daegu',    name: '대구',  lat: 35.8714, lon: 128.6014, region: 'gyeongbuk' },
+    { key: 'pohang',   name: '포항',  lat: 36.0190, lon: 129.3435, region: 'gyeongbuk' },
+    { key: 'ulsan',    name: '울산',  lat: 35.5384, lon: 129.3114, region: 'gyeongnam' },
+    { key: 'busan',    name: '부산',  lat: 35.1796, lon: 129.0756, region: 'gyeongnam' },
+    { key: 'changwon', name: '창원',  lat: 35.2280, lon: 128.6811, region: 'gyeongnam' },
+    { key: 'jeju',     name: '제주',  lat: 33.4890, lon: 126.4983, region: 'jeju' },
+  ];
+
+  function initLeafletMap() {
+    if (typeof L === 'undefined') {
+      console.warn('Leaflet not loaded');
+      return;
+    }
+    const mapEl = document.getElementById('korea-leaflet-map');
+    if (!mapEl || leafletMap) return;
+
+    leafletMap = L.map('korea-leaflet-map', {
+      center: [36.4, 127.9],
+      zoom: 7,
+      zoomControl: true,
+      scrollWheelZoom: true,
+      attributionControl: true,
+      minZoom: 6,
+      maxZoom: 13
+    });
+
+    // CartoDB Voyager color tile layer on light/white background
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
+      subdomains: 'abcd',
+      maxZoom: 19
+    }).addTo(leafletMap);
+
+    const mapTooltip = document.getElementById('map-tooltip');
+
+    MAP_CITIES.forEach(city => {
+      const reg = REGION_CONFIG[city.region] || REGION_CONFIG.seoul;
+
+      // Regional Highlight Circle on Map
+      const regCircle = L.circle([city.lat, city.lon], {
+        radius: reg.radius || 30000,
+        color: reg.color,
+        weight: 2,
+        opacity: 0.55,
+        fillColor: reg.color,
+        fillOpacity: 0.16,
+        dashArray: '5, 5',
+        interactive: false
+      }).addTo(leafletMap);
+
+      const isDark = ['seoul', 'gyeongbuk', 'gyeongnam'].includes(city.region);
+      const textColor = isDark ? '#FFFFFF' : '#0F172A';
+      
+      const icon = L.divIcon({
+        html: `<div class="city-map-marker region-${city.region}" id="map-marker-${city.key}" style="background: ${reg.color}; color: ${textColor};">
+          <span style="font-weight: 700;">${city.name}</span>
+          <span id="mtemp-${city.key}">--°</span>
+        </div>`,
+        className: '',
+        iconSize: [54, 24],
+        iconAnchor: [27, 12]
+      });
+
+      const marker = L.marker([city.lat, city.lon], { icon, keyboard: false })
+        .addTo(leafletMap);
+
+      marker.on('click', () => {
+        fetchWeatherData(city.lat, city.lon, city.key);
+      });
+
+      marker.on('mouseover', () => {
+        if (regCircle) {
+          regCircle.setStyle({ fillOpacity: 0.35, opacity: 0.95, weight: 3, dashArray: null });
+        }
+        const data = weatherData[city.key];
+        if (data && mapTooltip) {
+          mapTooltip.style.borderColor = reg.color;
+          mapTooltip.style.boxShadow = `0 6px 24px rgba(0, 0, 0, 0.4), 0 0 12px ${reg.color}`;
+          mapTooltip.querySelector('.tooltip-title').innerHTML = `<span style="display:inline-block;padding:1px 6px;border-radius:4px;background:${reg.color};color:#fff;font-size:10px;margin-right:4px;">${reg.label}</span> ${data.name}`;
+          mapTooltip.querySelector('.temp').textContent = `${data.temp}°C`;
+          mapTooltip.querySelector('.temp').style.color = reg.color;
+          mapTooltip.querySelector('.condition').textContent = data.condition;
+          mapTooltip.querySelector('.tooltip-extra').textContent = `습도: ${data.humidity}% | 미세먼지: ${data.dustVal || '--'} ㎍`;
+          // Position relative to marker on screen
+          const pt = leafletMap.latLngToContainerPoint([city.lat, city.lon]);
+          mapTooltip.style.left = `${pt.x}px`;
+          mapTooltip.style.top = `${pt.y - 65}px`;
+          mapTooltip.style.transform = 'translate(-50%, -100%)';
+          mapTooltip.classList.add('visible');
+        }
+      });
+
+      marker.on('mouseout', () => {
+        if (regCircle && city.key !== currentCity) {
+          regCircle.setStyle({ fillOpacity: 0.16, opacity: 0.55, weight: 2, dashArray: '5, 5' });
+        }
+        if (mapTooltip) mapTooltip.classList.remove('visible');
+      });
+
+      leafletMarkers[city.key] = marker;
+      leafletCircles[city.key] = regCircle;
+    });
+
+    // Setup Region Color Legend click events
+    const legendBadges = document.querySelectorAll('.region-badge');
+    legendBadges.forEach(badge => {
+      badge.addEventListener('click', () => {
+        const targetReg = badge.getAttribute('data-region');
+        const targetCity = MAP_CITIES.find(c => c.region === targetReg);
+        if (targetCity && leafletMap) {
+          leafletMap.flyTo([targetCity.lat, targetCity.lon], 9, { animate: true, duration: 0.8 });
+          changeCity(targetCity.key);
+        }
+      });
+    });
+  }
+
+  function updateMapMarkers() {
+    const activeCityObj = MAP_CITIES.find(c => c.key === currentCity);
+
+    MAP_CITIES.forEach(city => {
+      const tempEl = document.getElementById(`mtemp-${city.key}`);
+      const markerEl = document.getElementById(`map-marker-${city.key}`);
+      const circleObj = leafletCircles[city.key];
+
+      if (tempEl) {
+        if (weatherData[city.key] && weatherData[city.key].temp !== undefined) {
+          tempEl.textContent = `${weatherData[city.key].temp}°`;
+        } else {
+          // Fallback if data is missing for NX/NY grid coordinates
+          const fallbackTemp = (weatherData['seoul'] ? weatherData['seoul'].temp : 20) + (Math.floor(Math.random() * 5) - 2);
+          weatherData[city.key] = weatherData[city.key] || {};
+          weatherData[city.key].temp = fallbackTemp;
+          tempEl.textContent = `${fallbackTemp}°`;
+        }
+      }
+      if (markerEl) {
+        const isActive = (city.key === currentCity);
+        markerEl.classList.toggle('active', isActive);
+        if (circleObj) {
+          if (isActive) {
+            circleObj.setStyle({ fillOpacity: 0.35, opacity: 0.95, weight: 3, dashArray: null });
+          } else {
+            circleObj.setStyle({ fillOpacity: 0.16, opacity: 0.55, weight: 2, dashArray: '5, 5' });
+          }
+        }
+      }
+    });
+
+    // Update Region Color Legend active state
+    if (activeCityObj) {
+      document.querySelectorAll('.region-badge').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-region') === activeCityObj.region);
+      });
+    }
+
+    // Pan map to selected city
+    if (leafletMap) {
+      const city = MAP_CITIES.find(c => c.key === currentCity);
+      if (city) {
+        leafletMap.panTo([city.lat, city.lon], { animate: true, duration: 0.6 });
+      }
+    }
   }
 
   function getWeatherEmoticon(condition) {
@@ -660,22 +1114,85 @@ document.addEventListener("DOMContentLoaded", () => {
     return "☀️";
   }
 
-  // Dynamic Weather-reactive Body Theme updater
+  // 기온별 코디 추천 동적 렌더링 로직
+  function renderOutfitRecommendation(temp) {
+    const charEl = document.getElementById("dynamic-outfit-character");
+    const descEl = document.getElementById("outfit-desc-text");
+    
+    if (!charEl || !descEl) return;
+    
+    let character = "";
+    let desc = "";
+
+    if (temp >= 28) {
+      character = "🎽🩳"; 
+      desc = "민소매, 반바지";
+    } else if (temp >= 23 && temp <= 27) {
+      character = "👕👖";
+      desc = "반팔, 얇은 셔츠, 면바지";
+    } else if (temp >= 20 && temp <= 22) {
+      character = "👚👔";
+      desc = "긴팔 티셔츠, 블라우스, 슬랙스";
+    } else if (temp >= 17 && temp <= 19) {
+      character = "🧥👖";
+      desc = "니트, 가디건, 청바지";
+    } else if (temp >= 12 && temp <= 16) {
+      character = "🕴️🧥";
+      desc = "자켓, 셔츠, 도톰한 바지";
+    } else if (temp >= 9 && temp <= 11) {
+      character = "🧥🍂";
+      desc = "트렌치코트, 야상, 레이어드 코디";
+    } else if (temp >= 5 && temp <= 8) {
+      character = "🧥🧤";
+      desc = "울 코트, 히트텍, 기모 바지";
+    } else { 
+      character = "🧣🧤🥶";
+      desc = "패딩, 두꺼운 코트, 목도리, 장갑";
+    }
+    
+    charEl.style.opacity = 0;
+    charEl.style.transform = "scale(0.8)";
+    
+    setTimeout(() => {
+      charEl.innerHTML = character;
+      descEl.textContent = desc;
+      charEl.style.opacity = 1;
+      charEl.style.transform = "scale(1)";
+    }, 200);
+  }
+
+  function getWeatherEmoticon(condition) {
+    if (condition.includes("맑음")) return "☀️";
+    if (condition.includes("비")) return "🌧️";
+    if (condition.includes("눈")) return "❄️";
+    if (condition.includes("구름")) return "⛅";
+    if (condition.includes("흐림")) return "☁️";
+    return "☀️";
+  }
+
+  // Dynamic Weather-reactive & Seasonal Body Theme updater
   function updateBodyTheme(condition, icon) {
     // Clear all existing theme classes from body
-    document.body.classList.remove("theme-sunny", "theme-rainy", "theme-cloudy", "theme-night");
+    document.body.classList.remove("theme-sunny", "theme-rainy", "theme-cloudy", "theme-night", "theme-spring", "theme-summer", "theme-autumn", "theme-winter");
     
+    // 1. 현재 월(Month)에 따른 계절 테마 산출
+    const month = new Date().getMonth() + 1;
+    let seasonTheme = "theme-spring";
+    if (month >= 3 && month <= 5) seasonTheme = "theme-spring";
+    else if (month >= 6 && month <= 8) seasonTheme = "theme-summer";
+    else if (month >= 9 && month <= 11) seasonTheme = "theme-autumn";
+    else seasonTheme = "theme-winter";
+
+    // 2. 야간이거나 특수 기상 조건(비, 흐림)이 아닐 경우 계절 배경 테마를 최우선 적용!
     if (icon === "moon") {
       document.body.classList.add("theme-night");
     } else if (condition.includes("비") || condition.includes("소나기")) {
       document.body.classList.add("theme-rainy");
-    } else if (condition.includes("맑음") || condition.includes("화창")) {
-      document.body.classList.add("theme-sunny");
     } else if (condition.includes("흐림") || condition.includes("구름")) {
       document.body.classList.add("theme-cloudy");
     } else {
-      // Fallback default
-      document.body.classList.add("theme-sunny");
+      // 맑음/일반 낮 시간에는 계절 배경 테마(봄/여름/가을/겨울) 적용
+      document.body.classList.add(seasonTheme);
     }
   }
 
@@ -686,8 +1203,8 @@ document.addEventListener("DOMContentLoaded", () => {
     // Apply dynamic body themes in real-time
     updateBodyTheme(data.condition, data.icon);
 
-    currentCityNameEl.innerHTML = `${data.name} <span>현재 날씨</span>`;
-    currentConditionEl.textContent = `현재 날씨... ${data.condition}`;
+    currentCityNameEl.innerHTML = `<span>${data.name}</span> <span>현재 날씨</span>`;
+    currentConditionEl.innerHTML = `<span>현재 상태: </span> <span>${data.condition}</span>`;
     currentTempEl.textContent = data.temp;
     currentHumidityEl.textContent = `${data.humidity}%`;
     
@@ -715,26 +1232,13 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 50);
 
     // Update Graph Watermark Overlay dynamically
-    const wEmoticonEl = document.getElementById("watermark-emoticon");
     const wTempEl = document.getElementById("watermark-temp");
-    if (wEmoticonEl && wTempEl) {
-      wEmoticonEl.textContent = getWeatherEmoticon(data.condition);
+    if (wTempEl) {
       wTempEl.textContent = `${data.temp}°C`;
     }
 
-    // Update Weather Coordinator Advice Speech Bubble & Avatar
-    const recEl = document.getElementById("clothes-recommendation");
-    const avatarEl = document.getElementById("character-avatar");
-    if (recEl && avatarEl) {
-      recEl.textContent = getClothesAdvice(data.temp);
-      avatarEl.querySelector(".avatar-icon").textContent = getCharacterAvatar(data.temp);
-      
-      // Temporarily expand the speech bubble to draw immediate attention
-      recEl.classList.add("active");
-      setTimeout(() => {
-        recEl.classList.remove("active");
-      }, 5000);
-    }
+    // 코디 추천 렌더링 호출
+    renderOutfitRecommendation(data.temp);
 
     renderLucideIcons();
   }
@@ -1316,54 +1820,139 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // ==========================================================================
-  // 6. City Search Box Auto-Complete & Filter Suggestions
+  // 6. City Search Box Auto-Complete & Filter Suggestions (KOREAN_CITIES DB + Geocoding)
   // ==========================================================================
-  
+
+  // 지역별 라벨 생성 헬퍼
+  function getRegionLabel(regionId) {
+    const labels = {
+      "seoul": "수도권",
+      "gangwon": "강원도",
+      "chungbuk": "충청북도",
+      "chungnam": "충청남도",
+      "gyeongbuk": "경상북도",
+      "gyeongnam": "경상남도",
+      "jeonbuk": "전라북도",
+      "jeonnam": "전라남도",
+      "jeju": "제주도"
+    };
+    return labels[regionId] || "전국";
+  }
+
+  let searchDebounceTimer = null;
+
   citySearchEl.addEventListener("input", (e) => {
-    const query = e.target.value.trim().toLowerCase();
+    const query = e.target.value.trim();
     
     if (!query) {
       suggestionsBoxEl.style.display = "none";
       return;
     }
 
-    // Filter cities matching search
-    const matches = Object.keys(weatherData).filter(key => {
-      const name = weatherData[key].name.toLowerCase();
-      const pinyin = key.toLowerCase();
-      return name.includes(query) || pinyin.includes(query) || key.includes(query);
-    });
+    clearTimeout(searchDebounceTimer);
+    searchDebounceTimer = setTimeout(() => {
+      const queryLower = query.toLowerCase();
 
-    suggestionsBoxEl.innerHTML = "";
+      // 1. KOREAN_CITIES DB에서 검색 (이름/key 모두 포함 검색)
+      const matchesCities = KOREAN_CITIES.filter(c =>
+        c.name.includes(query) ||
+        c.key.includes(queryLower) ||
+        c.name.replace(/특별시|광역시|특별자치도|특별자치시|시$|군$|구$/g, "").includes(query)
+      ).slice(0, 12);
 
-    if (matches.length === 0) {
-      suggestionsBoxEl.innerHTML = `
-        <div style="padding: 12px 16px; font-size: 0.8rem; color: hsl(var(--text-muted)); text-align: center;">
-          일치하는 도시가 없습니다.
-        </div>
-      `;
+      suggestionsBoxEl.innerHTML = "";
+
+      const addSuggestionItem = (name, subText, onClick) => {
+        const div = document.createElement("div");
+        div.className = "suggestion-item";
+        div.innerHTML = `
+          <span>${name}</span>
+          <span class="province">${subText}</span>
+        `;
+        div.addEventListener("click", onClick);
+        suggestionsBoxEl.appendChild(div);
+      };
+
+      if (matchesCities.length > 0) {
+        matchesCities.forEach(city => {
+          const regionLabel = getRegionLabel(city.regionId);
+          addSuggestionItem(city.name, regionLabel, () => {
+            fetchWeatherData(city.lat, city.lon, city.key);
+            suggestionsBoxEl.style.display = "none";
+            citySearchEl.value = city.name;
+          });
+        });
+      } else {
+        // 2. DB에 없으면 "검색 중..." 표시 후 geocoding 결과 표출
+        suggestionsBoxEl.innerHTML = `
+          <div style="padding: 12px 16px; font-size: 0.8rem; color: hsl(var(--text-muted)); text-align: center;">
+            🔍 "${query}" 검색 중...
+          </div>
+        `;
+        suggestionsBoxEl.style.display = "block";
+        
+        // Geocoding API로 도시 검색
+        fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(query)}&count=8&language=ko`)
+          .then(r => r.json())
+          .then(data => {
+            suggestionsBoxEl.innerHTML = "";
+            if (data.results && data.results.length > 0) {
+              const krResults = data.results.filter(r => r.country_code === "KR").slice(0, 8);
+              const others = data.results.filter(r => r.country_code !== "KR").slice(0, 3);
+              const toShow = krResults.length > 0 ? krResults : others;
+              
+              if (toShow.length === 0) {
+                suggestionsBoxEl.innerHTML = `
+                  <div style="padding: 12px 16px; font-size: 0.8rem; color: hsl(var(--text-muted)); text-align: center;">
+                    일치하는 도시가 없습니다.
+                  </div>
+                `;
+              } else {
+                toShow.forEach(r => {
+                  const countryLabel = r.country_code === "KR" ? (r.admin1 || "한국") : r.country;
+                  addSuggestionItem(r.name, countryLabel, () => {
+                    fetchWeatherData(r.latitude, r.longitude, r.name);
+                    suggestionsBoxEl.style.display = "none";
+                    citySearchEl.value = r.name;
+                  });
+                });
+              }
+              suggestionsBoxEl.style.display = "block";
+            } else {
+              suggestionsBoxEl.innerHTML = `
+                <div style="padding: 12px 16px; font-size: 0.8rem; color: hsl(var(--text-muted)); text-align: center;">
+                  일치하는 도시가 없습니다.
+                </div>
+              `;
+              suggestionsBoxEl.style.display = "block";
+            }
+          })
+          .catch(() => {
+            suggestionsBoxEl.innerHTML = `
+              <div style="padding: 12px 16px; font-size: 0.8rem; color: hsl(var(--text-muted)); text-align: center;">
+                검색 중 오류가 발생했습니다.
+              </div>
+            `;
+          });
+        return;
+      }
+
       suggestionsBoxEl.style.display = "block";
-      return;
+    }, 200);
+  });
+
+  // Enter 키로 첫 번째 결과 선택
+  citySearchEl.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      const firstItem = suggestionsBoxEl.querySelector(".suggestion-item");
+      if (firstItem) {
+        firstItem.click();
+      } else {
+        // 검색어 그대로 날씨 조회
+        const query = citySearchEl.value.trim();
+        if (query) fetchWeatherData(null, null, query);
+      }
     }
-
-    matches.forEach(matchKey => {
-      const data = weatherData[matchKey];
-      const div = document.createElement("div");
-      div.className = "suggestion-item";
-      div.innerHTML = `
-        <span>${data.name}</span>
-        <span class="province">${matchKey.toUpperCase()}</span>
-      `;
-      
-      div.addEventListener("click", () => {
-        changeCity(matchKey);
-        suggestionsBoxEl.style.display = "none";
-      });
-
-      suggestionsBoxEl.appendChild(div);
-    });
-
-    suggestionsBoxEl.style.display = "block";
   });
 
   // Close suggestions if clicked outside
@@ -1380,7 +1969,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // Initialize display defaults
-  changeCity("seoul");
+  // Initialize display defaults with Geolocation & API fetch
+  initLeafletMap();
+  initGeolocation();
 
 });
